@@ -136,6 +136,16 @@ input[type=search]{-webkit-appearance:none;appearance:none;width:100%;font-size:
 input[type=search]:focus{border-color:var(--acc)}
 .col{min-width:0}
 .hit{font-size:14px;color:var(--sub);margin:10px 4px 0;min-height:20px}
+/* 公告：贴在底下的小卡片，不盖黑底，上面的「上传文件」照常能点 */
+#note{position:fixed;z-index:32;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 16px);width:calc(100% - 32px);max-width:488px;margin:0 auto;
+  padding:18px 18px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 28px rgba(0,0,0,.22)}
+#note .nt{font-size:19px;font-weight:700;margin-bottom:6px}
+#note .nl{font-size:16px;line-height:1.6;margin-top:4px}
+#n-b{max-height:30vh;overflow:auto}
+#note .nb{display:flex;gap:10px;margin-top:14px}
+#note .btn{margin:0;flex:1;min-height:50px;padding:10px;font-size:17px}
+#s-home.noted .w{padding-bottom:calc(env(safe-area-inset-bottom) + 370px)}
+@media (max-width:767px) and (min-height:641px){#note{bottom:calc(env(safe-area-inset-bottom) + 80px)}} /* 手机上让出右下角「归档」 */
 /* 找老师：首页入口 */
 #ask-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:10px;padding:12px 14px 12px 16px;text-align:left;
   background:var(--card);border:1px solid var(--line);border-radius:18px}
@@ -276,6 +286,12 @@ div.abt{color:var(--sub)}
 </div>
 <button id="arc-btn" aria-label="归档箱：以前的文件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>归档</span><span class="cnt" id="arc-cnt"></span></button>
 </section>
+
+<div id="note" role="region" aria-labelledby="n-t" hidden>
+  <div class="nt" id="n-t"></div>
+  <div id="n-b"></div>
+  <div class="nb"><button class="btn ghost" id="n-x">知道了</button><button class="btn" id="n-go"></button></div>
+</div>
 
 <div id="arc" hidden>
   <div class="abar"><button class="back" id="a-back">‹ 返回</button><div class="at">归档箱</div><div class="sp"></div></div>
@@ -870,7 +886,7 @@ root.FB = FB;
 /* ===== 页面。动态内容一律 textContent / 建节点，不拼 HTML；不 console 打印 ===== */
 (function () {
 'use strict';
-const BUILD = '1231-1446';
+const BUILD = '1231-1528';
 const $ = id => document.getElementById(id);
 function el(tag, cls, ...kids) {
   const n = document.createElement(tag);
@@ -885,7 +901,7 @@ const isAndroid = /Android/i.test(ua);
 const standalone = navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
 const useShare = isIOS || isAndroid;
 const K_AUTH = 'fbx_auth', K_FAIL = 'fbx_fail', K_SEEN = 'fbx_seen', K_DONE = 'fbx_done', K_SYNC = 'fbx_done_synced',
-  K_TALK = 'fbx_talk', K_RSEEN = 'fbx_talk_seen', K_DRAFT = 'fbx_talk_draft', K_PICK = 'fbx_talk_pick';
+  K_TALK = 'fbx_talk', K_RSEEN = 'fbx_talk_seen', K_DRAFT = 'fbx_talk_draft', K_PICK = 'fbx_talk_pick', K_NOTE = 'fbx_note';
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
@@ -1045,7 +1061,32 @@ function start(cfg) {
   renderAsk();
   loadList();
   pollTimer();
+  showNote();
 }
+
+/* ---- 公告：进到首页后弹一次，关掉就不再弹（每台设备各记各的） ----
+   换新公告：改 title、lines，再换一个没用过的 id（不换 id，看过的人不会再看到）。
+   go 是右边按钮：label 是字，btn 是它替她点首页上哪个按钮（她自己点那个按钮也算看过公告）；不要按钮就写 go: null。没有公告时整个写 null：const NOTE = null; */
+const NOTE = {
+  id: '1231-ask',
+  title: '新功能：找老师',
+  lines: ['缺卷子、缺答案、题目看不懂，都可以在这里留言，不用再发微信。', '回复不是马上到，最长大约一小时，回来这里看。'],
+  go: { label: '去找老师', btn: 'ask-btn' }
+};
+function showNote() {
+  if (!NOTE || lsGet(K_NOTE) === NOTE.id) return;
+  $('n-t').textContent = NOTE.title;
+  $('n-b').replaceChildren(...NOTE.lines.map(t => el('div', 'nl', t)));
+  $('n-go').hidden = !NOTE.go;
+  if (NOTE.go) { $('n-go').textContent = NOTE.go.label; $('n-go').onclick = () => $(NOTE.go.btn).click(); $(NOTE.go.btn).addEventListener('click', closeNote); }
+  $('note').hidden = false; $('s-home').classList.add('noted');
+}
+function closeNote() {
+  if ($('note').hidden) return;
+  $('note').hidden = true; $('s-home').classList.remove('noted');
+  saveKeep(K_NOTE, NOTE.id);
+}
+$('n-x').onclick = closeNote;
 
 /* ---- 列表 ---- */
 async function loadList() {
@@ -1218,6 +1259,7 @@ document.addEventListener('keydown', e => { // 外接键盘：Esc 关最上面�
   else if (!$('arc').hidden) closeArc(false);
   else if (!$('pick').hidden) closePick(false);
   else if (!$('ask').hidden) closeAsk(false);
+  else closeNote();
 });
 
 /* ---- 找老师 ---- */
