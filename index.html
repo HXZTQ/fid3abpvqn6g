@@ -21,14 +21,14 @@
 :root{
   --bg:#f5f4f0;--card:#ffffff;--fg:#17181a;--sub:#6b6f76;--line:#e2e0da;
   --acc:#2f4fd0;--acc-fg:#ffffff;--yes:#1f8a4c;--no:#d9480f;--new:#d9480f;--warn-bg:#fff3bf;--warn-fg:#5c4400;
-  --chip:#eef0f6;--photo-bg:#e8f2ee;--photo-fg:#306951;--badge:#bc3524;
+  --chip:#eef0f6;--photo-bg:#e8f2ee;--photo-fg:#306951;--badge:#bc3524;--me:#e4e9fb;--wait:#8a5a00;
   color-scheme:light;
   --ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Hiragino Sans","Microsoft YaHei",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#111315;--card:#1c1f23;--fg:#f2f1ed;--sub:#9aa0a8;--line:#2c3036;
     --acc:#7c96ff;--acc-fg:#0d1020;--yes:#2f9e5b;--no:#e8622c;--new:#e8622c;--warn-bg:#4a3b00;--warn-fg:#ffe9a8;
-    --chip:#272b31;--photo-bg:#233a32;--photo-fg:#a1d8bd;--badge:#a83025;color-scheme:dark;}
+    --chip:#272b31;--photo-bg:#233a32;--photo-fg:#a1d8bd;--badge:#a83025;--me:#2a3355;--wait:#e6b450;color-scheme:dark;}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -136,6 +136,67 @@ input[type=search]{-webkit-appearance:none;appearance:none;width:100%;font-size:
 input[type=search]:focus{border-color:var(--acc)}
 .col{min-width:0}
 .hit{font-size:14px;color:var(--sub);margin:10px 4px 0;min-height:20px}
+/* 找老师：首页入口 */
+#ask-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:10px;padding:12px 14px 12px 16px;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:18px}
+#ask-btn svg{flex:none;width:28px;height:28px;color:var(--acc)}
+#ask-btn .t{display:block;font-size:19px;font-weight:700}
+#ask-btn .s{display:block;font-size:14px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ask-btn .go{flex:none;font-size:22px;color:var(--sub)}
+#ask-btn .new{flex:none;font-size:14px;padding:3px 10px;border-radius:12px;margin:0}
+#ask-btn.has{border-color:var(--badge)}#ask-btn.has .s{color:var(--fg)}
+.got{color:var(--yes);font-weight:600}
+/* 找老师：整页 */
+#ask,#pick{position:fixed;inset:0;z-index:35;background:var(--bg);display:flex;flex-direction:column}
+#pick{z-index:38}
+.kin{width:100%;max-width:520px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#k-log{padding-block:6px 16px}
+#k-log .day{text-align:center;margin:16px 0 8px}
+.msg{margin:0 0 14px;max-width:88%}
+.msg.me{margin-left:auto;width:fit-content}
+.bub{border-radius:16px;padding:11px 14px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.me .bub{background:var(--me);border-bottom-right-radius:5px}
+.them .bub{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;width:fit-content;max-width:100%}
+.txt{white-space:pre-wrap}
+.quo{font-size:14px;color:var(--sub);border-left:3px solid var(--line);padding-left:8px;margin-bottom:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me .quo{border-color:var(--sub)}
+.abt{display:block;width:100%;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--card);
+  font-size:15px;text-align:left;overflow-wrap:anywhere}
+div.abt{color:var(--sub)}
+.sub{font-size:13px;color:var(--sub);margin:5px 4px 0;font-variant-numeric:tabular-nums}
+.me .sub{text-align:right}.them>.sub{margin:0 4px 5px}
+.st-now{font-weight:700;color:var(--acc)}.st-now.ok{color:var(--yes)}.st-now.ask{color:var(--new)}.st-now.wait{color:var(--wait)}.st-now.sent{color:var(--sub);font-weight:400}
+.them .list,.them .opts{margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);
+  font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.opts button.on{background:var(--acc);color:var(--acc-fg);opacity:1}
+.opts.done button:not(.on){border-color:var(--line);color:var(--sub);font-weight:400}
+.opts .e,#k-err{font-size:15px;line-height:1.45;color:var(--no)}
+.rb{min-height:44px;margin-top:6px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--acc)}
+/* 找老师：底下写话的地方 */
+#k-cmp{flex:none;max-height:75%;overflow:auto;background:var(--card);border-top:1px solid var(--line);
+  padding-block:10px calc(env(safe-area-inset-bottom) + 8px)}
+#k-err{margin-bottom:8px}
+#k-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+#k-types button{min-height:44px;padding:4px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+#k-types button.on{border-color:var(--acc);background:var(--acc);color:var(--acc-fg);font-weight:700}
+.ctx{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-left:12px;border-radius:12px;background:var(--chip);font-size:15px}
+.ctx span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx button{flex:none;min-width:52px;min-height:44px;font-size:15px;color:var(--acc)}
+.inp{display:flex;align-items:flex-end;gap:8px}
+#k-text{flex:1;min-width:0;height:48px;max-height:132px;resize:none;font:inherit;font-size:17px;line-height:1.4;padding:11px 14px;border-radius:14px;
+  border:1px solid var(--line);background:var(--bg);color:var(--fg);outline:none;display:block}
+#k-text:focus{border-color:var(--acc)}
+#k-send{flex:none;min-width:72px;min-height:48px;padding:0 12px;border-radius:14px;background:var(--acc);color:var(--acc-fg);font-size:17px;font-weight:700}
+.foot{display:flex;align-items:center;gap:10px;margin-top:8px}
+#k-file{flex:none;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.foot .tip{flex:1;font-size:13px;line-height:1.4;color:var(--sub)}
+#k-cnt{flex:none;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}#k-cnt.over{color:var(--no);font-weight:700}
+.pk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:64px;padding:10px 14px;border-top:1px solid var(--line)}
+.pk:first-child{border-top:0}
+#ask:not([hidden])~#toast{bottom:auto;top:calc(env(safe-area-inset-top) + 68px)}
 #toast{position:fixed;z-index:55;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 84px);
   background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:15px;line-height:1.4;
   max-width:calc(100% - 32px);width:max-content;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
@@ -160,6 +221,10 @@ input[type=search]:focus{border-color:var(--acc)}
   .dl{min-width:64px;min-height:48px;font-size:15px}
   .vbar{padding-inline:max(16px,calc((100% - 728px) / 2))}
   .abar{padding-inline:max(16px,calc((100% - 728px) / 2))}
+  .kin{max-width:760px;padding-inline:28px}
+  .msg{max-width:76%}
+  #k-types{grid-template-columns:repeat(4,1fr)}
+  #ask-btn{min-height:76px;padding:14px 20px}#ask-btn .t{font-size:21px}#ask-btn .s{font-size:15px}
   #sheet{align-items:center}
   #sheet .sh{max-width:460px;border-radius:18px;padding-bottom:18px}
   #arc-btn{right:max(28px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 24px)}
@@ -170,6 +235,7 @@ input[type=search]:focus{border-color:var(--acc)}
   .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:start}
   .cols.one{grid-template-columns:minmax(0,1fr)}
   .vbar,.abar{padding-inline:max(16px,calc((100% - 1088px) / 2))}
+  #ask .abar{padding-inline:max(16px,calc((100% - 728px) / 2))}
 }
 </style>
 </head>
@@ -200,6 +266,7 @@ input[type=search]:focus{border-color:var(--acc)}
   <input type="file" id="file" multiple class="vh" tabindex="-1">
   <label class="up" for="file" id="up-btn"><div class="t">上传文件</div><div class="s">作业照片、PDF 都行，可以一次选好几个</div></label>
   <div class="prog" id="tasks" hidden></div>
+  <button id="ask-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8.5L7 21v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13.5h5"/></svg><span class="mid"><span class="t">找老师</span><span class="s" id="ask-sub"></span></span><span class="new" id="ask-new" hidden></span><span class="go" aria-hidden="true">›</span></button>
 
   <div class="cols">
     <div class="col"><h2>老师发的 <small>点一下打开</small></h2><div id="l-teacher"></div></div>
@@ -207,7 +274,7 @@ input[type=search]:focus{border-color:var(--acc)}
   </div>
   <div class="ver" id="ver"></div>
 </div>
-<button id="arc-btn" aria-label="归档箱：存过的文件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>归档</span><span class="cnt" id="arc-cnt"></span></button>
+<button id="arc-btn" aria-label="归档箱：以前的文件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>归档</span><span class="cnt" id="arc-cnt"></span></button>
 </section>
 
 <div id="arc" hidden>
@@ -216,10 +283,28 @@ input[type=search]:focus{border-color:var(--acc)}
     <input id="a-q" type="search" placeholder="搜文件名或日期，比如 25课、11月27" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="搜索归档">
     <div class="hit" id="a-hit"></div>
     <div class="cols">
-      <div class="col" id="a-tcol"><h2>老师发的 <small>存过的</small></h2><div id="a-teacher"></div></div>
+      <div class="col" id="a-tcol"><h2>老师发的 <small>下载过、满 7 天的</small></h2><div id="a-teacher"></div></div>
       <div class="col" id="a-mcol"><h2>我交的 <small>7 天以前的</small></h2><div id="a-mine"></div></div>
     </div>
     <p class="anote">存到 iPad 上的文件丢了，在这里找到再点「下载」就行。</p>
+  </div></div>
+</div>
+<div id="ask" hidden>
+  <div class="abar"><button class="back" id="k-back">‹ 返回</button><div class="at">找老师</div><div class="sp"></div></div>
+  <div class="abody" id="k-body"><div class="kin" id="k-log" role="log"></div></div>
+  <div id="k-cmp"><div class="kin">
+    <div id="k-err" role="alert" hidden></div>
+    <div id="k-types"></div>
+    <div id="k-ctx"></div>
+    <div class="inp"><textarea id="k-text" rows="1" aria-label="写给老师的话"></textarea><button id="k-send">发送</button></div>
+    <div class="foot"><button id="k-file">选一份文件</button><div class="tip">急事还是发微信，这里要打开网页才看得到回话。</div><div id="k-cnt"></div></div>
+  </div></div>
+</div>
+<div id="pick" hidden>
+  <div class="abar"><button class="back" id="p-back">‹ 返回</button><div class="at">说的是哪一份</div><div class="sp"></div></div>
+  <div class="abody"><div class="aw">
+    <input id="p-q" type="search" placeholder="搜文件名或日期，比如 25课、11月27" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="搜索文件">
+    <div class="cols" id="p-list"></div>
   </div></div>
 </div>
 <div id="toast" hidden role="status"></div>
@@ -366,10 +451,10 @@ function lockWait(n) { return n < 3 ? 0 : n === 3 ? 5 : n === 4 ? 15 : n === 5 ?
 /* 「新」只标在老师发的、本机还没打开或下载过的 */
 const isNew = (it, seen) => it.kind === 'teacher' && !(seen && seen[it.path]);
 
-/* ---- 归档：存过（下载过）的文件和 7 天以前自己交的，不在首页显示，放进归档箱 ----
+/* ---- 归档：老师发的满 7 天而且下载过、自己交的满 7 天，才离开首页进归档箱 ----
    「存过」记在仓库里的 REC 一个文件（换设备、清 Safari 都还在），本机 localStorage 再留一份（没网也立刻生效） */
 const REC = '记录/已下载.json';
-const KEEP_MINE_DAYS = 7;
+const KEEP_DAYS = 7;
 function parseRec(text, strict) { // → {路径: 时间}；strict 时文件坏了抛 BADREC（不拿空的去盖掉远端），否则当空的
   let j = null;
   try { j = JSON.parse(text); } catch (e) {}
@@ -390,10 +475,11 @@ function dayMinus(day, n) { // 'YYYY-MM-DD' 往前 n 天（按日历算，不受
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] - n));
   return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
 }
-/* today：本机日期 'YYYY-MM-DD'。自己交的保留最近 7 天（含今天）在首页 */
+/* today：本机日期 'YYYY-MM-DD'。发的（交的）那天算第 1 天，前 7 天一律在首页；第 8 天起，
+   老师发的要下载过才进归档（没下载过的一直留首页），自己交的直接进 */
 function isArchived(it, done, today) {
-  if (done && done[it.path]) return true;
-  return it.kind === 'mine' && !!today && it.day < dayMinus(today, KEEP_MINE_DAYS - 1);
+  if (!today || it.day >= dayMinus(today, KEEP_DAYS - 1)) return false;
+  return it.kind === 'mine' || !!(done && done[it.path]);
 }
 /* 搜索：全角半角、大小写、片假名平假名都不分；空格隔开的几个词都要对上；日期也能搜（11-27、11月27、周四） */
 function fold(s) {
@@ -406,6 +492,108 @@ function matchItem(it, q) {
   if (!terms.length) return true;
   const hay = fold([it.name, it.day, it.day.slice(5), dayLabel(it.day), it.kind === 'teacher' ? '老师发的' : '我交的'].join(' '));
   return terms.every(w => hay.indexOf(w) >= 0);
+}
+
+/* ---- 找老师：她的话在 留言/，我们的话在 回话/（网页只读），一条一个文件，写了就不改 ---- */
+const DAY_P = '\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])';
+const MSG_RE = new RegExp('^留言/(' + DAY_P + ')/((?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d)_([0-9a-z]{8})\\.json$');
+const REP_RE = new RegExp('^回话/' + DAY_P + '/(\\d{8}-\\d{6}-[0-9a-z]{8})_(\\d{2})\\.json$');
+const TYPES = ['要文件', '问进度', '找不到', '交卷有问题', '其他'];
+const STATES = ['看到了', '在办', '要你回一句', '要再等一下', '办好了'];
+const ASK = '要你回一句', SENT = '已送出';
+const MAX_TEXT = 500;
+const MAX_TALK_FILE = 64 * 1024; // 正常一条不到 3KB，大得离谱的不读
+const AT_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
+const textLen = s => Array.from(String(s)).length;
+const atMs = s => typeof s === 'string' && AT_RE.test(s) ? Date.parse(s) : NaN;
+function isoLocal(d) { // 本机时间，带时区
+  const s = stamp(d), o = -d.getTimezoneOffset(), a = Math.abs(o);
+  return s.day + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + (o < 0 ? '-' : '+') + p2(Math.floor(a / 60)) + ':' + p2(a % 60);
+}
+function newMsgId(d) { // → {id, at}；同一秒发两条靠 8 位随机分开
+  const r = hex(root.crypto.getRandomValues(new Uint8Array(4)));
+  return { id: stamp(d).day.replace(/-/g, '') + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + '-' + r, at: isoLocal(d) };
+}
+function msgPath(id) {
+  const m = /^(\d{4})(\d{2})(\d{2})-(\d{6})-([0-9a-z]{8})$/.exec(String(id));
+  return m ? '留言/' + m[1] + '-' + m[2] + '-' + m[3] + '/' + m[4] + '_' + m[5] + '.json' : '';
+}
+/* o = {id, at, type, text, about, reply_to} → {path, data, u8}。同样的内容每次出的字节都一样，重发才认得出是同一条 */
+function makeMsg(o) {
+  const text = String(o.text == null ? '' : o.text).trim(), path = msgPath(o.id);
+  if (!MSG_RE.test(path) || isNaN(atMs(o.at)) || TYPES.indexOf(o.type) < 0) throw new Error('BADPATH');
+  if (!text) throw new Error('EMPTY');
+  if (textLen(text) > MAX_TEXT) throw new Error('TOOLONG');
+  const data = { v: 1, id: o.id, at: o.at, type: o.type, text: text, about: (o.about || []).filter(p => ITEM_RE.test(p)), reply_to: o.reply_to || null };
+  return { path: path, data: data, u8: enc.encode(JSON.stringify(data) + '\n') };
+}
+const strs = a => Array.isArray(a) ? a.filter(x => typeof x === 'string' && x.trim()) : [];
+/* 读一条：格式不对返回 null（这一条跳过，不影响别的）。r=true 是回话，否则是留言 */
+function parseTalk(path, text) {
+  const m = MSG_RE.exec(path), r = REP_RE.exec(path);
+  let j = null;
+  try { j = JSON.parse(text); } catch (e) {}
+  if (!j || typeof j !== 'object' || j.v !== 1 || isNaN(atMs(j.at))) return null;
+  if (m) {
+    const id = m[1].replace(/-/g, '') + '-' + m[2] + '-' + m[3];
+    if (j.id !== id || TYPES.indexOf(j.type) < 0 || typeof j.text !== 'string') return null;
+    return { id: id, at: j.at, type: j.type, text: j.text.slice(0, 2000), about: strs(j.about), reply_to: typeof j.reply_to === 'string' ? j.reply_to : null };
+  }
+  if (r) {
+    if (j.to !== r[1] || STATES.indexOf(j.state) < 0 || (j.text != null && typeof j.text !== 'string')) return null;
+    return { r: true, id: r[1] + '_' + r[2], to: r[1], n: +r[2], at: j.at, state: j.state, text: String(j.text || ''),
+      files: Array.from(new Set(strs(j.files))), choices: Array.from(new Set(strs(j.choices).map(x => x.trim()))).filter(x => textLen(x) <= MAX_TEXT) };
+  }
+  return null;
+}
+/* 一堆读好的留言、回话 → 按时间排好的一串。留言带 state（她看到的进展），回话带 answer（她回答它的那条）
+   两边的钟可能差一点：回话总排在它回的那条后面，回答总排在它答的那条后面 */
+function buildThread(list) {
+  const me = new Map(), rp = new Map(), byTo = new Map(), ans = new Map();
+  for (const x of list) if (x) (x.r ? rp : me).set(x.id, x);
+  for (const x of rp.values()) { if (!byTo.has(x.to)) byTo.set(x.to, []); byTo.get(x.to).push(x); }
+  for (const a of byTo.values()) a.sort((x, y) => x.n - y.n);
+  for (const x of me.values()) if (x.reply_to && rp.has(x.reply_to)) {
+    const o = ans.get(x.reply_to);
+    if (!o || atMs(x.at) < atMs(o.at)) ans.set(x.reply_to, x);
+  }
+  const keys = new Map();
+  const key = x => {
+    if (keys.has(x.id)) return keys.get(x.id);
+    let k = atMs(x.at);
+    keys.set(x.id, k); // 先占住，数据写成一圈也不会转死
+    if (x.r) {
+      if (me.has(x.to)) k = Math.max(k, key(me.get(x.to)) + 1);
+      const a = byTo.get(x.to), i = a.indexOf(x);
+      if (i > 0) k = Math.max(k, key(a[i - 1]) + 1);
+    } else if (x.reply_to && rp.has(x.reply_to)) k = Math.max(k, key(rp.get(x.reply_to)) + 1);
+    keys.set(x.id, k);
+    return k;
+  };
+  const stateOf = (x, deep) => { // 最后一条回话的进展；问她的那句她答过了，就看她那句回答走到哪了
+    const a = byTo.get(x.id);
+    if (!a) return SENT;
+    const last = a[a.length - 1], y = last.state === ASK ? ans.get(last.id) : null;
+    return y && deep < 50 ? stateOf(y, deep + 1) : last.state;
+  };
+  return Array.from(me.values()).map(x => Object.assign({}, x, { state: stateOf(x, 0) }))
+    .concat(Array.from(rp.values()).map(x => Object.assign({}, x, { answer: ans.get(x.id) || null })))
+    .map(x => [key(x), x]).sort((a, b) => a[0] - b[0] || (a[1].id < b[1].id ? -1 : 1)).map(a => a[1]);
+}
+/* 回话里带的文件：只认 发给妹妹、交卷 下真有的；gone = 写法对但现在找不到的个数 */
+function talkFiles(paths, items) {
+  const by = new Map(items.map(it => [it.path, it])), out = [];
+  let gone = 0;
+  for (const p of paths || []) if (by.has(p)) out.push(by.get(p)); else if (ITEM_RE.test(p)) gone++;
+  return { items: out, gone: gone };
+}
+/* 网页能写哪里：交卷/ 下的文件，和 留言/ 下格式完全对的文件名。段不能空、不能是 . 或 ..（名字里的 .. 照常）。
+   「已下载」记录另走 mergeRec，只写那一个固定文件 */
+function writeOk(path) {
+  if (typeof path !== 'string') return false;
+  if (MSG_RE.test(path)) return true;
+  const seg = path.split('/');
+  return seg.length >= 2 && seg[0] === DIRS.mine && !seg.some(x => x === '' || x === '.' || x === '..');
 }
 
 /* ---- 编码、摘要 ---- */
@@ -465,6 +653,7 @@ class Client {
     this.sleep = o.sleep || (ms => new Promise(r => setTimeout(r, ms)));
     this.delays = o.delays || [1000, 3000, 6000];
     this.files = null; // 仓库树缓存：path → {size, sha}
+    this.items = []; this.treeSha = ''; this.seq = 0; this.got = 0; // 几次读取同时在路上时，先发的晚到就不许盖掉后发的
   }
   _headers(raw) {
     return { 'Authorization': 'Bearer ' + this.token, 'Accept': raw ? 'application/vnd.github.raw' : 'application/vnd.github+json',
@@ -473,18 +662,20 @@ class Client {
   _url(path) { return this.api + '/repos/' + this.repo + '/contents/' + encPath(path); }
   /* 网络断、5xx、PUT 的 409（GitHub 连着提交时偶发）重试几次 */
   async _call(o) {
+    const delays = o.delays || this.delays;
     for (let i = 0; ; i++) {
       let r = null;
       try { r = await this.req(o); } catch (e) { r = null; }
       const st = r ? r.status : 0;
       const again = !r || st >= 500 || (st === 409 && o.method === 'PUT' && !o.no409);
-      if (!again || i >= this.delays.length) { if (!r) throw apiErr('NET'); return r; }
-      await this.sleep(this.delays[i]);
+      if (!again || i >= delays.length) { if (!r) throw apiErr('NET'); return r; }
+      await this.sleep(delays[i]);
     }
   }
   async list() {
+    const n = ++this.seq;
     const r = await this._call({ method: 'GET', url: this.api + '/repos/' + this.repo + '/git/trees/HEAD?recursive=1', headers: this._headers(false), type: 'text' });
-    if (r.status === 409) { this.files = new Map(); return []; } // 空仓库
+    if (r.status === 409) return this._took(n, { files: new Map(), items: [] }, ''); // 空仓库
     if (r.status === 404) { // 再查仓库本身：查不到就是钥匙失效或没权限；仓库在也不当空柜（不清已有列表），只说暂时读不到
       const g = await this._call({ method: 'GET', url: this.api + '/repos/' + this.repo, headers: this._headers(false), type: 'text' });
       if (g.status === 200) throw apiErr('NOTREE', 404);
@@ -494,9 +685,11 @@ class Client {
     if (r.status !== 200) throw statusErr(r.status);
     let j;
     try { j = JSON.parse(r.text); } catch (e) { throw apiErr('HTTP', r.status); }
-    const t = parseTree(j.tree);
-    this.files = t.files;
-    return t.items;
+    return this._took(n, parseTree(j.tree), String(j.sha || ''));
+  }
+  _took(n, t, sha) {
+    if (n > this.got) { this.got = n; this.files = t.files; this.items = t.items; this.treeSha = sha; }
+    return this.items;
   }
   async getRaw(path, onProgress) {
     const r = await this._call({ method: 'GET', url: this._url(path), headers: this._headers(true), type: 'buf', onProgress: onProgress });
@@ -537,8 +730,7 @@ class Client {
   }
   /* 写一个文件；远端已有同一份（git sha 一样）算成功；远端有别的文件占了这个名字返回 'taken' */
   async _put(path, u8, onProgress) {
-    const seg = typeof path === 'string' ? path.split('/') : []; // 网页只往 交卷/ 写；按段核：段不能空、不能是 . 或 ..（名字里的 .. 照常）
-    if (seg.length < 2 || seg[0] !== DIRS.mine || seg.some(x => x === '' || x === '.' || x === '..')) throw apiErr('BADPATH');
+    if (!writeOk(path)) throw apiErr('BADPATH');
     const gsha = await gitSha(u8), have = this.files.get(path);
     if (have) return have.sha === gsha ? 'ok' : 'taken';
     const body = '{"message":' + JSON.stringify('upload ' + path.split('/').pop()) + ',"content":"' + await this.b64(u8) + '"}';
@@ -554,7 +746,50 @@ class Client {
     }
     throw statusErr(r.status);
   }
-  /* ---- 已下载记录：只读写 REC 这一个路径（上传仍然只许写 交卷/） ---- */
+  /* ---- 找老师 ---- */
+  /* 发一条。不带 sha 的 PUT 只能新建、不能覆盖，所以同一个文件名重发多少次，仓库里最多一条。
+     返回 'ok'（就是这条，含上次其实发到了的），或 'other'（这个文件名上次已经发到，内容和现在框里的不一样） */
+  async postMsg(m) {
+    if (!m || !MSG_RE.test(m.path) || !writeOk(m.path)) throw apiErr('BADPATH');
+    const gsha = await gitSha(m.u8), url = this._url(m.path), delays = this.delays.slice(0, 2);
+    const r = await this._call({ method: 'PUT', url: url, headers: Object.assign(this._headers(false), { 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ message: '留言', content: b64(m.u8) }), type: 'text', timeout: 20000, delays: delays });
+    if (r.status === 201 || r.status === 200) { if (this.files) this.files.set(m.path, { size: m.u8.length, sha: gsha }); return 'ok'; }
+    if (r.status !== 422) throw statusErr(r.status);
+    const g = await this._call({ method: 'GET', url: url, headers: this._headers(true), type: 'buf', delays: delays }); // 已经有了：看看是不是这一条
+    if (g.status !== 200) throw apiErr('HTTP', 422);
+    return await gitSha(g.buf instanceof Uint8Array ? g.buf : new Uint8Array(g.buf)) === gsha ? 'ok' : 'other';
+  }
+  /* 从刚读的树里挑没读过的留言、回话读进 store（路径 → {s: sha, d: 内容或 null（坏的，不再读）, t: 自己刚发的时间}）。
+     新的先读；onSome 每读完一批叫一次。返回有没有变化；网络断了就抛，下次接着读 */
+  async readTalk(store, now, onSome) {
+    if (!this.files) return false; // 还没读到过列表：本机存着的一条都不动
+    const files = this.files, want = [];
+    let changed = false, err = null;
+    for (const [p, f] of files) if ((MSG_RE.test(p) || REP_RE.test(p)) && !(store[p] && store[p].s === f.sha)) want.push(p);
+    for (const p of Object.keys(store)) if (!files.has(p) && !(store[p].t && now - store[p].t < 600000)) { delete store[p]; changed = true; } // 刚发的，树可能晚一点才有
+    want.sort((a, b) => a.slice(3) < b.slice(3) ? 1 : -1);
+    for (let i = 0; i < want.length; i += 6) {
+      await Promise.all(want.slice(i, i + 6).map(async p => {
+        const f = files.get(p);
+        try {
+          let d = null;
+          if (f.size <= MAX_TALK_FILE) {
+            const r = await this._call({ method: 'GET', url: this._url(p), headers: this._headers(true), type: 'buf', delays: [] });
+            if (r.status === 404) return;
+            if (r.status !== 200) throw statusErr(r.status);
+            d = parseTalk(p, new TextDecoder().decode(r.buf));
+          }
+          store[p] = { s: f.sha, d: d }; changed = true;
+        } catch (e) { err = e; }
+      }));
+      if (onSome && changed) onSome();
+      if (err && /^(NET|AUTH|DENY)$/.test(err.message)) break; // 整个连不上才停；只是某一份读不了，接着读后面的
+    }
+    if (err) throw err;
+    return changed;
+  }
+  /* ---- 已下载记录：只读写 REC 这一个路径 ---- */
   async readRec() { // → {map, sha}；没有这个文件就是空的
     const r = await this._call({ method: 'GET', url: this._url(REC), headers: this._headers(false), type: 'text' });
     if (r.status === 404) return { map: {}, sha: null };
@@ -624,7 +859,8 @@ class Client {
 }
 
 const FB = { API, CHUNK, MAX_TOTAL, DIRS, apiBase, sanitizeName, splitExt, uniqueName, stamp, encPath, parseTree, dayLabel, groupItems,
-  fmtSize, extTag, mimeOf, kindOf, lockWait, isNew, REC, parseRec, recText, nowStamp, dayMinus, isArchived, fold, matchItem, hex, unhex, b64, sha256hex, gitSha, decryptBox, Client };
+  fmtSize, extTag, mimeOf, kindOf, lockWait, isNew, REC, parseRec, recText, nowStamp, dayMinus, isArchived, fold, matchItem,
+  TYPES, STATES, ASK, SENT, MAX_TEXT, textLen, atMs, isoLocal, newMsgId, msgPath, makeMsg, parseTalk, buildThread, talkFiles, writeOk, hex, unhex, b64, sha256hex, gitSha, decryptBox, Client };
 if (typeof module !== 'undefined' && module.exports) module.exports = FB;
 root.FB = FB;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -634,7 +870,7 @@ root.FB = FB;
 /* ===== 页面。动态内容一律 textContent / 建节点，不拼 HTML；不 console 打印 ===== */
 (function () {
 'use strict';
-const BUILD = '1127-0900';
+const BUILD = '1231-1446';
 const $ = id => document.getElementById(id);
 function el(tag, cls, ...kids) {
   const n = document.createElement(tag);
@@ -648,9 +884,10 @@ const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel'
 const isAndroid = /Android/i.test(ua);
 const standalone = navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
 const useShare = isIOS || isAndroid;
-const K_AUTH = 'fbx_auth', K_FAIL = 'fbx_fail', K_SEEN = 'fbx_seen', K_DONE = 'fbx_done', K_SYNC = 'fbx_done_synced';
+const K_AUTH = 'fbx_auth', K_FAIL = 'fbx_fail', K_SEEN = 'fbx_seen', K_DONE = 'fbx_done', K_SYNC = 'fbx_done_synced',
+  K_TALK = 'fbx_talk', K_RSEEN = 'fbx_talk_seen', K_DRAFT = 'fbx_talk_draft', K_PICK = 'fbx_talk_pick';
 const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
 
 let client = null, items = [], seen = lsGet(K_SEEN) || {}, encBuf = null;
@@ -679,6 +916,7 @@ function msgOf(e) {
   if (c === 'BADPATH') return '上传位置不对，告诉老师。';
   if (c === 'DENY') return '没有权限或请求太多，过几分钟再试；一直这样就告诉老师。';
   if (c === 'NET') return '网络不好，没连上。';
+  if (c === 'TOOLONG') return '太长了，最多 500 字。';
   if (c === 'TOOBIG') return '文件太大，请压缩或分开传。';
   if (c === 'BADSUM') return '下载的文件不完整，再试一次。';
   if (c === 'GONE') return '这个文件已经不在了，点「刷新」。';
@@ -716,7 +954,7 @@ function xhrReq(o) {
     const x = new XMLHttpRequest();
     x.open(o.method, o.url);
     for (const k in o.headers) x.setRequestHeader(k, o.headers[k]);
-    x.timeout = 15 * 60 * 1000;
+    x.timeout = o.timeout || 15 * 60 * 1000;
     if (o.onProgress && x.upload) x.upload.onprogress = e => { if (e.lengthComputable) o.onProgress(e.loaded, e.total); };
     x.onload = () => ok({ status: x.status, text: x.responseText });
     x.onerror = x.ontimeout = x.onabort = () => no(new Error('NET'));
@@ -804,17 +1042,45 @@ function start(cfg) {
   client = new FB.Client({ repo: cfg.repo, token: cfg.token, api: FB.apiBase(location), req: req, b64: readB64 });
   show('home');
   renderLists();
+  renderAsk();
   loadList();
+  pollTimer();
 }
 
 /* ---- 列表 ---- */
 async function loadList() {
   $('refresh').disabled = true; $('refresh').textContent = '刷新中';
-  try { items = await client.list(); lastList = Date.now(); renderLists(); }
+  const t0 = Date.now();
+  let got = false;
+  try { items = await client.list(); listed(t0); renderLists(); got = true; }
   catch (e) { banner('列表没刷出来：' + msgOf(e), loadList); }
   finally { $('refresh').disabled = false; $('refresh').textContent = '刷新'; }
   syncRec();
+  if (got) readTalk();
 }
+let shown = ''; // 现在屏幕上的列表是哪一棵树、哪一天画的
+let treeAt = 0; // 最近一次读成功的列表，是什么时候开始读的
+function listed(t0) { lastList = Date.now(); treeAt = Math.max(treeAt, t0); const k = client.treeSha + ' ' + today(), same = k === shown; shown = k; return !same; }
+/* 页面在前台时每 60 秒悄悄看一次；切到后台停，回前台马上看一次。没变化就什么都不重画 */
+let polling = false, pollTm = 0;
+async function poll() {
+  if (!client || polling || document.visibilityState !== 'visible') return;
+  polling = true;
+  const t0 = Date.now();
+  try {
+    items = await client.list();
+    if (listed(t0)) renderLists();
+    if (Object.keys(done).some(k => !synced[k]) || recSha !== recNow()) syncRec();
+    await readTalk();
+  } catch (e) { talkBad(e); }
+  finally { polling = false; }
+}
+function pollTimer() {
+  clearInterval(pollTm); pollTm = 0;
+  if (client && document.visibilityState === 'visible') pollTm = setInterval(poll, 60000);
+}
+let recSha = '';
+const recNow = () => { const f = client.files && client.files.get(FB.REC); return f ? f.sha : ''; };
 /* 和仓库里的「已下载」记录对一次：远端有的并进本机；本机新存的写上去；
    以前对上过、现在远端没了的（老师删了那一行）本机也删掉，文件回到首页。失败不打扰她，下次刷新再对 */
 async function syncRec() {
@@ -824,7 +1090,7 @@ async function syncRec() {
   let ok = false;
   try {
     do {
-      recAgain = false;
+      recAgain = false; recSha = recNow();
       let all = (await client.readRec()).map, changed = false;
       const extra = {};
       for (const k of Object.keys(done)) {
@@ -847,7 +1113,9 @@ function markDone(it) {
   const wasHome = !FB.isArchived(it, done, today());
   done[it.path] = FB.nowStamp(new Date()); lsSet(K_DONE, done);
   renderLists();
-  if (wasHome) toast('这个文件移到右下角「归档」里了。没存上的话，在那里再点「下载」。');
+  if (wasHome) toast(FB.isArchived(it, done, today())
+    ? '下载好了。这份发了满 7 天，收进右下角「归档」了，在那里还能再下载。'
+    : '下载好了，文件还在首页，满 7 天才收进「归档」。没存上就再点一次「下载」。');
   syncRec();
 }
 const today = () => FB.stamp(new Date()).day;
@@ -858,7 +1126,8 @@ function toast(msg) {
 }
 $('refresh').onclick = () => { hideBanner(); loadList(); };
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && client && !running && Date.now() - lastList > 60000) loadList();
+  pollTimer();
+  poll();
 });
 function markSeen(it) {
   if (it.kind !== 'teacher' || seen[it.path]) return;
@@ -867,10 +1136,11 @@ function markSeen(it) {
 function rowOf(it, withNew) {
   const dl = el('button', 'dl', '下载');
   dl.onclick = e => { e.stopPropagation(); save(it); };
-  const meta = busy[it.path] || [it.time, FB.fmtSize(it.size)].filter(Boolean).join(' · ');
+  const meta = busy[it.path] || [withNew && done[it.path] ? el('span', 'got', '已下载') : null, it.time, FB.fmtSize(it.size)]
+    .filter(Boolean).flatMap((x, i) => i ? [' · ', x] : [x]);
   // 行本身只是容器：「打开」区（role=button，可 Tab、回车/空格）和「下载」按钮并列，不嵌套
   const open = el('div', 'open', el('div', 'ic', FB.extTag(it.name)),
-    el('div', 'mid', el('div', 'nm', withNew && FB.isNew(it, seen) ? el('span', 'new', '新') : null, it.name), el('div', 'meta', meta)));
+    el('div', 'mid', el('div', 'nm', withNew && !done[it.path] && FB.isNew(it, seen) ? el('span', 'new', '新') : null, it.name), el('div', 'meta', meta)));
   open.setAttribute('role', 'button'); open.tabIndex = 0;
   open.setAttribute('aria-label', '打开 ' + it.name);
   open.onclick = () => openItem(it);
@@ -894,7 +1164,7 @@ function renderLists() {
     if (!out.length) {
       const inArc = arc.some(it => it.kind === kind);
       const msg = !(client && lastList) ? '正在读取…'
-        : kind === 'teacher' ? (inArc ? '发的文件都存过了，在右下角「归档」里。' : '老师还没发文件。')
+        : kind === 'teacher' ? (inArc ? '最近 7 天没有新文件，以前的在右下角「归档」里。' : '老师还没发文件。')
         : (inArc ? '最近 7 天没交过文件，以前的在右下角「归档」里。' : '还没交过文件。');
       box.replaceChildren(el('div', 'empty', msg));
       continue;
@@ -902,9 +1172,13 @@ function renderLists() {
     box.replaceChildren(...out);
   }
   $('arc-cnt').textContent = arc.length ? String(arc.length) : '';
-  $('arc-btn').setAttribute('aria-label', '归档箱：存过的文件' + (arc.length ? '，' + arc.length + ' 个' : ''));
+  $('arc-btn').setAttribute('aria-label', '归档箱：以前的文件' + (arc.length ? '，' + arc.length + ' 个' : ''));
   if (!$('arc').hidden) renderArc(arc);
+  if (!$('ask').hidden) renderTalk();
+  if (!$('pick').hidden) renderPick();
 }
+/* 有整页的层开着时，底下的首页不跟着滚 */
+function lockBody() { document.body.style.overflow = ['viewer', 'arc', 'ask', 'pick'].some(id => !$(id).hidden) ? 'hidden' : ''; }
 
 /* ---- 归档箱 ---- */
 let aPushed = false;
@@ -917,20 +1191,20 @@ function renderArc(arc) {
     box.replaceChildren(...(out.length ? out : [el('div', 'empty', '没有。')]));
   }
   $('a-tcol').parentNode.classList.toggle('one', $('a-tcol').hidden || $('a-mcol').hidden);
-  $('a-hit').textContent = !arc.length ? (client && lastList ? '这里还是空的。在首页点「下载」存好的文件，会自动放到这里。' : '正在读取…')
+  $('a-hit').textContent = !arc.length ? (client && lastList ? '这里还是空的。老师发的文件下载过、满 7 天以后，会自动放到这里。' : '正在读取…')
     : q ? (hit.length ? '找到 ' + hit.length + ' 个' : '没找到「' + q + '」。换个词，或者少打几个字试试。')
     : '共 ' + arc.length + ' 个';
 }
 function openArc() {
   renderArc();
   $('arc').hidden = false;
-  document.body.style.overflow = 'hidden';
+  lockBody();
   try { history.pushState({ fbxArc: 1 }, ''); aPushed = true; } catch (e) { aPushed = false; }
 }
 function closeArc(silent) {
   if ($('arc').hidden) return;
   $('arc').hidden = true;
-  if ($('viewer').hidden) document.body.style.overflow = '';
+  lockBody();
   if (!silent && aPushed) { aPushed = false; try { history.back(); } catch (e) {} }
 }
 $('arc-btn').onclick = openArc;
@@ -942,7 +1216,268 @@ document.addEventListener('keydown', e => { // 外接键盘：Esc 关最上面�
   if (!$('sheet').hidden) $('sheet').hidden = true;
   else if (!$('viewer').hidden) closeViewer(false);
   else if (!$('arc').hidden) closeArc(false);
+  else if (!$('pick').hidden) closePick(false);
+  else if (!$('ask').hidden) closeAsk(false);
 });
+
+/* ---- 找老师 ---- */
+const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const talk = obj(lsGet(K_TALK)), rseen = obj(lsGet(K_RSEEN)), picks = obj(lsGet(K_PICK)); // picks：点过还没确认发到的选项 → {id, at}
+const LABEL = { '要文件': '要文件', '问进度': '问批好没有', '找不到': '有个文件找不到', '交卷有问题': '刚交的有问题' };
+const HINT = { '要文件': '要什么文件？写一句', '问进度': '问哪一份？可以选文件', '找不到': '找不到哪个？写一句', '交卷有问题': '哪里有问题？写一句' };
+const ST_CLS = { '已送出': 'sent', '要你回一句': 'ask', '要再等一下': 'wait', '办好了': 'ok' };
+/* 正在写的这条，关掉网页也留着。pend = 试着发过、还没确认发到的 {id, at, f: 失败时间}，重发一直用同一个文件名，所以不会变成两条 */
+let draft = Object.assign({ text: '', type: '', about: '', reply_to: '', pend: null }, obj(lsGet(K_DRAFT)));
+let sending = false, thread = [], kPushed = false, pPushed = false, talkBusy = false, talkAgain = false, kErr = '', netErr = '';
+const fresh = new Set(), pickBusy = {}, pickErr = {};
+const saveKeep = (k, v) => { if (!lsSet(k, v)) { lsDel(K_TALK); lsSet(k, v); } }; // 存满了：先让出聊天缓存（能重新读），她写的话和防重复的编号要留住
+const saveDraft = () => saveKeep(K_DRAFT, draft), savePicks = () => saveKeep(K_PICK, picks);
+const picking = () => Object.keys(pickBusy).length > 0; // 点选项和打字回答共用一把锁：一次只发一条
+const hasBody = x => !!(x.text || x.files.length || x.choices.length || x.state === FB.ASK); // 只改进展、没写话的回话不单独占一格
+const unread = () => thread.filter(x => x.r && hasBody(x) && !rseen[x.id]);
+const nameOf = p => { const it = items.find(x => x.path === p); return it ? it.name : p.slice(p.lastIndexOf('/') + 1).replace(/^\d{4}_/, ''); };
+
+async function readTalk() {
+  if (!client) return;
+  if (talkBusy) { talkAgain = true; return; }
+  talkBusy = true;
+  try {
+    do {
+      talkAgain = false;
+      if (await client.readTalk(talk, Date.now(), talkNew)) talkNew();
+    } while (talkAgain);
+    if (netErr) { netErr = ''; if (!$('ask').hidden) renderTalk(); }
+    checkPend();
+  } catch (e) { talkBad(e); }
+  finally { talkBusy = false; }
+}
+function talkBad(e) { netErr = '没看到最新的回话：' + msgOf(e); if (!$('ask').hidden) renderTalk(); }
+function talkNew() { lsSet(K_TALK, talk); renderAsk(); if (!$('ask').hidden) renderTalk(); }
+function keep(m) { // 刚发到的先放进本机，不等下一次读取
+  talk[m.path] = { s: '', d: FB.parseTalk(m.path, JSON.stringify(m.data)), t: Date.now() };
+  talkNew();
+}
+/* 上次以为没发到的：读到了就是其实到了，框里还是同一条就清掉；失败两分钟以后重新读成功的列表里还没有，才算真没到，
+   下次当新的一条发（时间才对）。没连上网时什么都不动，编号留着，重发就不会变两条 */
+function lateOf(p) { // 'got' 其实到了 / 'none' 确实没到 / '' 还不知道
+  const x = talk[FB.msgPath(p.id)];
+  if (x && x.d) return 'got';
+  if (!p.f) p.f = Date.now(); // 发到一半网页被关掉的，从现在起算
+  return treeAt > p.f + 120000 && client.files && !client.files.has(FB.msgPath(p.id)) ? 'none' : '';
+}
+function checkPend() {
+  if (sending || picking()) return;
+  for (const k of Object.keys(picks)) if (lateOf(picks[k])) delete picks[k];
+  savePicks();
+  const p = draft.pend;
+  if (!p) return;
+  const st = lateOf(p);
+  if (st === 'got') {
+    let same = false;
+    try { const m = draftMsg(); same = JSON.stringify(FB.parseTalk(m.path, JSON.stringify(m.data))) === JSON.stringify(talk[m.path].d); } catch (e) {}
+    if (same) { clearDraft(); toast('刚才那条已经发出去了。'); } else draft.pend = null;
+    kErr = ''; renderCmp();
+  } else if (st) draft.pend = null;
+  saveDraft();
+}
+function renderAsk() {
+  thread = FB.buildThread(Object.values(talk).map(x => x && x.d));
+  const n = unread().length, mine = thread.filter(x => !x.r), last = mine[mine.length - 1];
+  $('ask-btn').classList.toggle('has', n > 0);
+  $('ask-new').hidden = !n; $('ask-new').textContent = n > 99 ? '99+' : n + ' 条新的';
+  $('ask-sub').textContent = n ? '老师回你了，点开看' : last && last.state !== '办好了' ? '上一条：' + last.state : '要文件、问批好没有，都在这里说';
+}
+function hm(at) { const d = FB.stamp(new Date(FB.atMs(at))); return d.hhmm.slice(0, 2) + ':' + d.hhmm.slice(2); }
+/* 她说的那份、回话里带的文件：在就能点开，不在只写名字 */
+function aboutOf(p) {
+  const it = items.find(x => x.path === p);
+  if (!it) return el('div', 'abt', '说的是：' + nameOf(p));
+  const b = el('button', 'abt', '说的是：' + it.name);
+  b.onclick = () => openItem(it);
+  return b;
+}
+function short(x) { return x ? (x.text || x.state).replace(/\s+/g, ' ') : '老师的话'; }
+function meRow(x) {
+  const q = x.reply_to ? thread.find(y => y.id === x.reply_to) : null;
+  const tag = !x.reply_to && LABEL[x.type] && LABEL[x.type] !== x.text ? LABEL[x.type] : '';
+  return el('div', 'msg me',
+    el('div', 'bub', x.reply_to ? el('div', 'quo', '回答：' + short(q)) : tag ? el('div', 'quo', tag) : null, el('div', 'txt', x.text), x.about.map(aboutOf)),
+    el('div', 'sub', hm(x.at) + ' · ', el('span', 'st-now ' + (ST_CLS[x.state] || ''), x.state)));
+}
+function themRow(x) {
+  const f = FB.talkFiles(x.files, items), box = el('div', 'msg them');
+  box.append(el('div', 'sub', fresh.has(x.id) || !rseen[x.id] ? el('span', 'new', '新') : null, '老师 · ' + hm(x.at) + ' · ', el('span', 'st-now ' + (ST_CLS[x.state] || ''), x.state)));
+  if (x.text) box.append(el('div', 'bub', el('div', 'txt', x.text)));
+  if (f.items.length) box.append(el('div', 'list', f.items.map(it => rowOf(it, true))));
+  if (f.gone && lastList) box.append(el('div', 'sub', '有 ' + f.gone + ' 个文件现在找不到了，可以跟老师说一声。'));
+  if (x.choices.length) {
+    const o = el('div', 'opts' + (x.answer ? ' done' : ''));
+    for (const c of x.choices) {
+      const b = el('button', x.answer && x.answer.text === c ? 'on' : '', pickBusy[x.id] === c ? '正在发…' : c);
+      b.disabled = !!(x.answer || pickBusy[x.id]);
+      b.onclick = () => sendPick(x, c);
+      o.append(b);
+    }
+    if (pickErr[x.id] && !x.answer) o.append(el('div', 'e', pickErr[x.id]));
+    box.append(o);
+  }
+  if (x.state === FB.ASK && !x.answer) {
+    const b = el('button', 'rb', x.choices.length ? '都不是，我自己写' : '回答这句');
+    b.onclick = () => { if (sending) return; draft.reply_to = x.id; draft.type = ''; saveDraft(); renderCmp(); $('k-text').focus(); };
+    box.append(b);
+  }
+  return box;
+}
+function renderTalk(toEnd) {
+  const body = $('k-body'), top = body.scrollTop, atEnd = toEnd || body.scrollHeight - top - body.clientHeight < 60, out = [];
+  if (atEnd && document.visibilityState === 'visible' && $('pick').hidden && $('viewer').hidden) { // 摆到她眼前才算看过：没被别的层盖住、也没往上翻
+    const u = unread();
+    for (const x of u) { rseen[x.id] = 1; fresh.add(x.id); }
+    if (u.length) { lsSet(K_RSEEN, rseen); renderAsk(); }
+  }
+  let day = '';
+  for (const x of thread) {
+    if (x.r && !hasBody(x)) continue;
+    const d = FB.stamp(new Date(FB.atMs(x.at))).day;
+    if (d !== day) { day = d; out.push(el('div', 'day', FB.dayLabel(d))); }
+    out.push(x.r ? themRow(x) : meRow(x));
+  }
+  if (!out.length) out.push(el('div', 'empty', lastList ? '还没说过话。点下面一个，或者直接打字。' : '正在读取…'));
+  if (netErr) out.push(el('div', 'sub', netErr));
+  $('k-log').replaceChildren(...out);
+  body.scrollTop = atEnd ? body.scrollHeight : top;
+}
+const textOf = d => d.text.trim() || LABEL[d.type] || ''; // 只点了选项没打字：就发选项那句话
+function renderCmp() {
+  const q = draft.reply_to ? thread.find(x => x.id === draft.reply_to) : null, n = FB.textLen(draft.text.trim());
+  $('k-err').hidden = !kErr; $('k-err').textContent = kErr;
+  $('k-types').hidden = !!draft.reply_to;
+  $('k-types').replaceChildren(...Object.keys(LABEL).map(t => {
+    const b = el('button', draft.type === t ? 'on' : '', LABEL[t]);
+    b.setAttribute('aria-pressed', String(draft.type === t)); b.disabled = sending;
+    b.onclick = () => { draft.type = draft.type === t ? '' : t; saveDraft(); renderCmp(); };
+    return b;
+  }));
+  const ctx = (label, clear) => {
+    const x = el('button', '', '取消'); x.disabled = sending;
+    x.onclick = () => { clear(); saveDraft(); renderCmp(); };
+    return el('div', 'ctx', el('span', '', label), x);
+  };
+  $('k-ctx').replaceChildren(...[draft.reply_to ? ctx('回答：' + short(q), () => { draft.reply_to = ''; }) : null,
+    draft.about ? ctx('说的是：' + nameOf(draft.about), () => { draft.about = ''; }) : null].filter(Boolean));
+  const t = $('k-text');
+  if (t.value !== draft.text) t.value = draft.text;
+  t.readOnly = sending;
+  t.placeholder = draft.reply_to ? '写你的回答' : HINT[draft.type] || '写给老师的话';
+  t.style.height = '48px'; if (t.scrollHeight > 50) t.style.height = Math.min(132, t.scrollHeight + 2) + 'px';
+  $('k-file').disabled = sending; $('k-file').textContent = draft.about ? '换一份文件' : '选一份文件';
+  $('k-cnt').textContent = n > 400 ? n + '/' + FB.MAX_TEXT : ''; $('k-cnt').classList.toggle('over', n > FB.MAX_TEXT);
+  $('k-send').disabled = sending || !textOf(draft) || n > FB.MAX_TEXT;
+  $('k-send').textContent = sending ? '发送中' : '发送';
+}
+function clearDraft() { draft = { text: '', type: '', about: '', reply_to: '', pend: null }; saveDraft(); }
+const typeFor = rid => { const q = thread.find(x => x.id === rid), o = q && thread.find(x => x.id === q.to); return (o && o.type) || '其他'; }; // 回答沿用原来那条的类型
+function draftMsg() {
+  return FB.makeMsg({ id: draft.pend.id, at: draft.pend.at, type: draft.type || typeFor(draft.reply_to), text: textOf(draft), about: draft.about ? [draft.about] : [], reply_to: draft.reply_to });
+}
+async function sendDraft() {
+  if (sending || picking() || !client || !textOf(draft)) return;
+  const rid = draft.reply_to;
+  if (!draft.pend) draft.pend = (rid && picks[rid]) || FB.newMsgId(new Date()); // 刚点过选项没确认发到的，接着用那个编号，回答最多一条
+  let m;
+  try { m = draftMsg(); }
+  catch (e) { kErr = msgOf(e); return renderCmp(); }
+  delete draft.pend.f; saveDraft();
+  if (rid) { picks[rid] = draft.pend; savePicks(); }
+  sending = true; kErr = ''; renderCmp();
+  try {
+    const r = await client.postMsg(m);
+    if (rid) { delete picks[rid]; delete pickErr[rid]; savePicks(); }
+    if (r === 'ok') { clearDraft(); keep(m); renderTalk(true); }
+    else { // 上次显示没发出去，其实到了；后来她又改了字
+      draft.pend = null; saveDraft();
+      kErr = '前面那条其实已经发出去了。框里现在这些还没发，要补充就再点「发送」。';
+      poll();
+    }
+  } catch (e) {
+    draft.pend.f = Date.now(); saveDraft();
+    kErr = '没发出去：' + msgOf(e) + '话还在框里，再点一次「发送」就行。';
+  } finally { sending = false; renderCmp(); }
+}
+async function sendPick(x, c) {
+  if (sending || picking() || !client) return;
+  const p = picks[x.id] || (picks[x.id] = FB.newMsgId(new Date()));
+  delete p.f; savePicks();
+  pickBusy[x.id] = c; delete pickErr[x.id]; renderTalk();
+  try {
+    const m = FB.makeMsg({ id: p.id, at: p.at, type: typeFor(x.id), text: c, about: [], reply_to: x.id });
+    const r = await client.postMsg(m);
+    delete picks[x.id]; savePicks();
+    if (draft.pend && draft.pend.id === p.id) { draft.pend = null; saveDraft(); }
+    if (r === 'ok') { if (draft.reply_to === x.id && !sending) { draft.reply_to = ''; saveDraft(); renderCmp(); } keep(m); }
+    else { toast('你之前点的那个已经发出去了。'); poll(); }
+  } catch (e) { p.f = Date.now(); savePicks(); pickErr[x.id] = '没发出去：' + msgOf(e) + '再点一次就行。'; }
+  finally { delete pickBusy[x.id]; renderTalk(); }
+}
+function fitAsk() { // 键盘弹出来时，写话的地方跟着抬上来
+  const v = window.visualViewport, a = $('ask');
+  if (!v || a.hidden) return;
+  if (v.scale > 1.01) return; // 她在放大看字，不动
+  const body = $('k-body'), atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+  a.style.top = v.offsetTop + 'px'; a.style.height = v.height + 'px';
+  if (atEnd) body.scrollTop = body.scrollHeight;
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', fitAsk); visualViewport.addEventListener('scroll', fitAsk); }
+function openAsk() {
+  $('toast').hidden = true;
+  $('ask').hidden = false;
+  lockBody(); fitAsk(); renderCmp(); renderTalk(true);
+  try { history.pushState({ fbxAsk: 1 }, ''); kPushed = true; } catch (e) { kPushed = false; }
+  poll();
+}
+function closeAsk(silent) {
+  if ($('ask').hidden) return;
+  $('ask').hidden = true; $('ask').style.top = $('ask').style.height = '';
+  fresh.clear(); lockBody();
+  if (!silent && kPushed) { kPushed = false; try { history.back(); } catch (e) {} }
+}
+function renderPick() {
+  const q = $('p-q').value.trim(), hit = q ? items.filter(it => FB.matchItem(it, q)) : items, cols = [];
+  for (const kind of ['teacher', 'mine']) {
+    const g = FB.groupItems(hit, kind);
+    if (!g.length) continue;
+    cols.push(el('div', 'col', el('h2', '', kind === 'teacher' ? '老师发的' : '我交的'), g.map(d => [el('div', 'day', d.label), el('div', 'list', d.items.map(it => {
+      const b = el('button', 'pk', el('div', 'ic', FB.extTag(it.name)), el('div', 'mid', el('div', 'nm', it.name), el('div', 'meta', it.time)));
+      b.onclick = () => { draft.about = it.path; saveDraft(); renderCmp(); closePick(false); };
+      return b;
+    }))])));
+  }
+  $('p-list').classList.toggle('one', cols.length < 2);
+  $('p-list').replaceChildren(...(cols.length ? cols : [el('div', 'empty', !lastList ? '正在读取…' : q ? '没找到「' + q + '」。换个词试试。' : '还没有文件。')]));
+}
+function openPick() {
+  $('p-q').value = ''; renderPick();
+  $('pick').hidden = false; lockBody();
+  try { history.pushState({ fbxPick: 1 }, ''); pPushed = true; } catch (e) { pPushed = false; }
+}
+function closePick(silent) {
+  if ($('pick').hidden) return;
+  $('pick').hidden = true; lockBody();
+  if (!$('ask').hidden) renderTalk();
+  if (!silent && pPushed) { pPushed = false; try { history.back(); } catch (e) {} }
+}
+$('k-body').addEventListener('scroll', () => { // 往上翻时来的新回话，翻回底下才算看过
+  const b = $('k-body');
+  if (!$('ask').hidden && b.scrollHeight - b.scrollTop - b.clientHeight < 60 && unread().length) renderTalk();
+}, { passive: true });
+$('ask-btn').onclick = openAsk;
+$('k-back').onclick = () => closeAsk(false);
+$('k-send').onclick = sendDraft;
+$('k-text').oninput = e => { if (sending) return; draft.text = e.target.value; saveDraft(); renderCmp(); };
+$('k-file').onclick = openPick;
+$('p-back').onclick = () => closePick(false);
+$('p-q').oninput = renderPick;
+$('p-q').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 
 /* ---- 下载到内存 ---- */
 async function getBlob(it) {
@@ -1023,13 +1558,14 @@ function openViewer(it) {
   $('v-name').textContent = it.name;
   $('v-dl').onclick = () => save(it);
   $('viewer').hidden = false;
-  document.body.style.overflow = 'hidden';
+  lockBody();
   try { if (vPushed) history.replaceState({ fbxViewer: 1 }, ''); else { history.pushState({ fbxViewer: 1 }, ''); vPushed = true; } } catch (e) { vPushed = false; }
 }
 function closeViewer(silent) {
   if ($('viewer').hidden) return;
   $('viewer').hidden = true;
-  if ($('arc').hidden) document.body.style.overflow = '';
+  lockBody();
+  if (!$('ask').hidden) renderTalk();
   $('v-body').replaceChildren();
   if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = ''; }
   if (!silent && vPushed) { vPushed = false; try { history.back(); } catch (e) {} }
@@ -1038,7 +1574,9 @@ $('v-back').onclick = () => closeViewer(false);
 window.addEventListener('popstate', e => { // 左滑返回、安卓返回键：按回到的那一步对齐，那一步没有的层就关掉
   const st = (e && e.state) || {};
   if (!st.fbxViewer) { vPushed = false; closeViewer(true); }
+  if (!st.fbxPick) { pPushed = false; closePick(true); }
   if (!st.fbxViewer && !st.fbxArc) { aPushed = false; closeArc(true); }
+  if (!st.fbxViewer && !st.fbxPick && !st.fbxAsk) { kPushed = false; closeAsk(true); }
 });
 
 /* ---- 下载：iPhone 优先系统分享（选「存储到文件」），不支持再 a[download] ---- */
