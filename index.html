@@ -886,7 +886,7 @@ root.FB = FB;
 /* ===== 页面。动态内容一律 textContent / 建节点，不拼 HTML；不 console 打印 ===== */
 (function () {
 'use strict';
-const BUILD = '1231-1528';
+const BUILD = '1231-1530';
 const $ = id => document.getElementById(id);
 function el(tag, cls, ...kids) {
   const n = document.createElement(tag);
@@ -1070,7 +1070,7 @@ function start(cfg) {
 const NOTE = {
   id: '1231-ask',
   title: '新功能：找老师',
-  lines: ['缺卷子、缺答案、题目看不懂，都可以在这里留言，不用再发微信。', '回复不是马上到，最长大约一小时，回来这里看。'],
+  lines: ['缺卷子、缺答案、题目看不懂，都可以在这里留言，一般的事不用再发微信。', '回复不是马上到，最长大约一小时，回来这里看。'],
   go: { label: '去找老师', btn: 'ask-btn' }
 };
 function showNote() {
